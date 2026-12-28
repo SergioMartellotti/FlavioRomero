@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flavio Romero · Contrabajista y compositor de jazz</title>
+    <meta
+      name="description"
+      content="Flavio Romero es contrabajista y compositor de jazz, de Avellaneda. Sus discos, sus videos, dónde tocó y cómo contactarlo para shows, grabaciones o clases."
+    />
+    <meta name="theme-color" content="#122432" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Flavio Romero" />
+    <meta property="og:title" content="Flavio Romero · Contrabajista y compositor de jazz" />
+    <meta property="og:description" content="Contrabajista y compositor de jazz, de Avellaneda. Discos, videos y contacto." />
+    <meta property="og:url" content="https://sergiomartellotti.github.io/FlavioRomero/" />
+    <meta property="og:image" content="https://sergiomartellotti.github.io/FlavioRomero/img/compartir.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tapa del disco «Paisajes de un venidero retorno», de Flavio Romero" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      // Aplica lo elegido en la botonera de diseño antes de pintar, para que no parpadee
+      // (por ejemplo, de la paleta oscura a la clara). La clave es la de src/datos/diseno.js.
+      try {
+        var diseno = JSON.parse(localStorage.getItem('flavio-romero-diseno')) || {};
+        ['letras', 'colores', 'portada'].forEach(function (clave) {
+          if (/^[a-z]+$/.test(diseno[clave])) document.documentElement.dataset[clave] = diseno[clave];
+        });
+      } catch (error) {
+        // Sin almacenamiento disponible se ve el diseño base.
+      }
+    </script>
+  </head>
+  <body>
+    <div id="raiz"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
