@@ -7,6 +7,7 @@ export const paginas = [
   { ruta: 'discos', nombre: 'Discos' },
   { ruta: 'videos', nombre: 'Videos' },
   { ruta: 'en-vivo', nombre: 'En vivo' },
+  { ruta: 'clases', nombre: 'Clases' },
   { ruta: 'taller', nombre: 'Taller' },
   { ruta: 'contacto', nombre: 'Contacto' },
 ];

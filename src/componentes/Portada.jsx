@@ -12,11 +12,13 @@ export default function Portada() {
   return (
     <section className="portada" aria-labelledby="portada-titulo">
       <picture className="portada__foto">
-        <source media="(max-width: 759px)" srcSet={img('portada-movil.webp')} width="640" height="640" />
+        <source media="(max-width: 759px)" srcSet={img('portada-movil.webp')} width="900" height="900" />
         <img
           src={img('portada.webp')}
-          width="1000"
-          height="750"
+          srcSet={`${img('portada.webp')} 1400w, ${img('portada-grande.webp')} 2400w`}
+          sizes="78rem"
+          width="1400"
+          height="1050"
           fetchPriority="high"
           alt="Flavio Romero con los ojos cerrados, en la foto movida de la tapa de «Paisajes de un venidero retorno»"
         />

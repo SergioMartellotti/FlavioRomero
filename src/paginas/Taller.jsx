@@ -1,51 +1,77 @@
 import Titulo from '../componentes/Titulo.jsx';
-import VideoYoutube from '../componentes/VideoYoutube.jsx';
-import { taller } from '../datos/taller.js';
-import { redes } from '../datos/perfil.js';
+import { mesDelTrabajo, taller, trabajosPorFecha } from '../datos/taller.js';
 import { img } from '../recursos.js';
-
-const personal = redes.find((red) => red.nombre === 'Instagram').url;
 
 // La única página de día: madera al sol, como las tapas de Liviandad y Ad Cordis (2024).
 export default function Taller() {
-  const instagram = taller.instagram ?? personal;
+  const { restauracion } = taller;
 
   return (
     <section className="seccion taller" aria-labelledby="taller-titulo">
       <div className="contenedor taller__grilla">
         <figure className="taller__foto">
-          <img src={img(taller.foto.archivo)} width="480" height="840" alt={taller.foto.alt} />
-          <figcaption>{taller.foto.pie}</figcaption>
+          <img src={img(taller.foto.archivo)} width="900" height="1198" alt={taller.foto.alt} />
         </figure>
 
         <div className="taller__texto">
           <Titulo id="taller-titulo">Taller</Titulo>
-          <p className="taller__bajada">{taller.texto}</p>
+          <p className="taller__nombre">{taller.nombre}</p>
+          <p className="taller__bajada">{taller.bajada}</p>
           <ul className="taller__trabajos">
-            {taller.trabajos.map((trabajo) => (
-              <li key={trabajo}>{trabajo}</li>
+            {taller.servicios.map((servicio) => (
+              <li key={servicio}>{servicio}</li>
             ))}
           </ul>
-          <a className="boton boton--crema" href={instagram} target="_blank" rel="noreferrer">
-            Consultá por Instagram
+          <dl className="taller__lugares">
+            {taller.lugares.map(({ nombre, lugar }) => (
+              <div key={nombre}>
+                <dt>{nombre}</dt>
+                <dd>{lugar}</dd>
+              </div>
+            ))}
+          </dl>
+          <a className="boton boton--crema" href={taller.instagram.url} target="_blank" rel="noreferrer">
+            Consultá en {taller.instagram.usuario}
           </a>
-
-          <div className="equipo">
-            <h2 className="equipo__titulo">{taller.equipo.titulo}</h2>
-            <dl>
-              {taller.equipo.marcas.map(({ marca, detalle }) => (
-                <div key={marca}>
-                  <dt>{marca}</dt>
-                  <dd>{detalle}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
         </div>
+      </div>
 
-        <div className="taller__video">
-          <VideoYoutube {...taller.video} nivel="h3" />
+      <div className="contenedor restauracion">
+        <figure className="restauracion__foto">
+          <img src={img(restauracion.foto.archivo)} width="900" height="1200" loading="lazy" alt={restauracion.foto.alt} />
+        </figure>
+        <div>
+          <p className="taller__fecha">{restauracion.fecha}</p>
+          <h2 className="subtitulo">{restauracion.titulo}</h2>
+          <ol className="restauracion__pasos">
+            {restauracion.trabajos.map((paso) => (
+              <li key={paso}>{paso}</li>
+            ))}
+          </ol>
         </div>
+      </div>
+
+      <div className="contenedor">
+        <h2 className="subtitulo taller__galeria-titulo">Pasaron por el atelier</h2>
+        <ul className="taller__galeria">
+          {trabajosPorFecha().map((trabajo) => (
+            <li key={trabajo.archivo}>
+              <figure className="trabajo">
+                <img src={img(trabajo.archivo)} width="900" height="1200" loading="lazy" alt={trabajo.alt} />
+                <figcaption>
+                  <p className="taller__fecha">
+                    <time dateTime={trabajo.fecha}>{mesDelTrabajo(trabajo.fecha)}</time>
+                  </p>
+                  <h3 className="trabajo__titulo">{trabajo.titulo}</h3>
+                  <p className="trabajo__detalle">{trabajo.detalle}</p>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <a className="enlace taller__instagram" href={taller.instagram.url} target="_blank" rel="noreferrer">
+          Más trabajos en el Instagram del atelier<span aria-hidden="true"> ↗</span>
+        </a>
       </div>
     </section>
   );

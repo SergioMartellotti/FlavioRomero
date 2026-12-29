@@ -16,11 +16,20 @@ export const discos = [
     temas: [
       { titulo: 'Intro', duracion: '0:59' },
       { titulo: 'Liviandad', duracion: '5:13' },
-      { titulo: 'Home', duracion: '5:54' },
+      { titulo: 'Home', autor: 'David Finney y Gretchen Parlato', duracion: '5:54' },
     ],
-    // PROVISORIO: faltan los músicos del trío y del cuarteto, y los datos de grabación.
-    musicos: [],
-    grabacion: [],
+    // Músicos y grabación, de la descripción del video del EP en el canal de Club del Disco (14/12/2024).
+    musicos: [
+      { nombre: 'Flavio Romero', instrumento: 'contrabajo y composición' },
+      { nombre: 'Pablo Passini', instrumento: 'guitarra' },
+      { nombre: 'Oscar Giunta', instrumento: 'batería' },
+      { nombre: 'Serdar Geldymuradov', instrumento: 'primer violín' },
+      { nombre: 'Tatiana Glava', instrumento: 'segundo violín' },
+      { nombre: 'Sepehr Marjouei Nouri', instrumento: 'viola' },
+      { nombre: 'Nicolás Muñoz', instrumento: 'violonchelo' },
+      { nombre: 'Camila Ibarra', instrumento: 'voz en «Home»' },
+    ],
+    grabacion: ['Grabación, mezcla y mastering: Florencio Justo'],
     enlaces: {
       spotify: 'https://open.spotify.com/album/6itxr3ogtPcxHthSNMa3Bc',
       deezer: 'https://www.deezer.com/album/727937291',
@@ -147,6 +156,8 @@ export const colaboraciones = [
   {
     titulo: 'Gardel',
     con: 'Hernán Jacinto, con Flavio Romero y Fernando Moreno',
+    // El premio sale de la página de Ponte Producciones sobre la gira de 2026.
+    premio: 'Premio Gardel 2025 al mejor álbum de jazz',
     anio: 2024,
     tapa: 'discos/gardel.webp',
     url: 'https://open.spotify.com/album/70TV1bRlyjxm8EYFvrd6zC',

@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { img } from '../recursos.js';
 
 // Muestra solo la miniatura: el video de YouTube (sin cookies) se carga recién al tocarlo.
-export default function VideoYoutube({ id, titulo, detalle, nota, grande = false, nivel: Encabezado = 'h2' }) {
+// `grande` lo pone a todo el ancho; `lado`, con el título y los datos a la derecha del video.
+export default function VideoYoutube({ id, titulo, detalle, nota, duracion, grande = false, lado = false, nivel: Encabezado = 'h2' }) {
   const [activo, setActivo] = useState(false);
   const marco = useRef(null);
+  const clases = ['video', grande && 'video--grande', lado && 'video--lado'].filter(Boolean).join(' ');
 
   useEffect(() => {
     // El botón desaparece al reproducir: el foco pasa al video para no perderse.
@@ -12,7 +14,7 @@ export default function VideoYoutube({ id, titulo, detalle, nota, grande = false
   }, [activo]);
 
   return (
-    <article className={grande ? 'video video--grande' : 'video'}>
+    <article className={clases}>
       <div className="video__marco">
         {activo ? (
           <iframe
@@ -31,6 +33,12 @@ export default function VideoYoutube({ id, titulo, detalle, nota, grande = false
               </svg>
               Ver video<span className="oculto">: {titulo}</span>
             </span>
+            {duracion && (
+              <span className="video__duracion">
+                <span className="oculto">Dura </span>
+                {duracion}
+              </span>
+            )}
           </button>
         )}
       </div>

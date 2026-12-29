@@ -173,14 +173,19 @@ main {
 
 /* ---------- Piezas comunes ---------- */
 
-/* La estela: el trazo movido que en las tapas va adelante del título en cursiva. */
+/* La estela: el trazo movido que en las tapas va adelante del título en cursiva.
+   Son cuatro líneas, como las cuerdas del bajo: de la más gruesa (Mi, arriba) a la más fina (Sol). */
 .estela {
   display: inline-block;
   inline-size: 1.35em;
-  block-size: 0.4em;
+  block-size: 0.34em;
   margin-inline-end: 0.3em;
-  vertical-align: 0.16em;
-  background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 3px);
+  vertical-align: 0.18em;
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 100% max(1px, 0.034em) no-repeat,
+    linear-gradient(currentColor, currentColor) 0 33.333% / 100% max(1px, 0.027em) no-repeat,
+    linear-gradient(currentColor, currentColor) 0 66.667% / 100% max(1px, 0.021em) no-repeat,
+    linear-gradient(currentColor, currentColor) 0 100% / 100% max(1px, 0.016em) no-repeat;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 92%);
   mask-image: linear-gradient(to right, transparent, #000 92%);
   opacity: 0.5;
@@ -523,6 +528,9 @@ main {
 /* ---------- Portada ---------- */
 
 .portada {
+  /* El tamaño del nombre: la foto se ubica según lo que ocupa «Romero», su línea más larga. */
+  --nombre: clamp(3.1rem, 8.4vw, 8rem);
+  --contenido-izq: max(var(--margen), (100% - var(--ancho)) / 2);
   position: relative;
   display: grid;
   align-items: end;
@@ -532,13 +540,16 @@ main {
   isolation: isolate;
 }
 
+/* La foto de la tapa entera, sin el título: la estela de la izquierda pasa por debajo del nombre
+   y la cara (desde el 40 % de la foto) empieza donde termina «Romero». */
 .portada__foto {
   position: absolute;
   top: 0;
-  right: 0;
-  bottom: 0;
+  left: calc(var(--contenido-izq) + 5.3 * var(--nombre) + 3rem);
   z-index: -1;
-  width: min(66%, 64rem);
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  transform: translateX(-40%);
 }
 
 .portada__foto img {
@@ -546,23 +557,34 @@ main {
   height: 100%;
   object-fit: cover;
   object-position: 44% 30%;
-  /* Se funde con el fondo: la tapa tiene el mismo azul, así que el borde desaparece.
-     El fundido empieza más adentro para que la estela de la foto no quede detrás del texto. */
+  /* Se funde con el fondo, que es el mismo azul de la tapa: el borde desaparece.
+     A la izquierda el fundido es largo y apaga la estela detrás del nombre; termina antes de la cara (34 %).
+     A la derecha también se funde, para cuando la foto no llega al borde de la pantalla. */
+  --fundido-izq: linear-gradient(
+    to right,
+    transparent 0%,
+    rgb(0 0 0 / 0.3) 8%,
+    rgb(0 0 0 / 0.62) 16%,
+    rgb(0 0 0 / 0.86) 23%,
+    #000 30%,
+    #000 84%,
+    transparent 100%
+  );
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, transparent 6%, #000 46%),
-    linear-gradient(to top, transparent 0%, #000 24%);
+    var(--fundido-izq),
+    linear-gradient(to top, transparent 0%, #000 22%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0%, transparent 6%, #000 46%),
-    linear-gradient(to top, transparent 0%, #000 24%);
+    var(--fundido-izq),
+    linear-gradient(to top, transparent 0%, #000 22%);
   mask-composite: intersect;
 }
 
 .portada__cuerdas {
   position: absolute;
-  /* Empiezan debajo de la cabecera, para no cruzar el menú. */
+  /* Empiezan debajo de la cabecera, para no cruzar el menú; terminan donde termina el contenido. */
   top: 4.5rem;
-  right: clamp(0.5rem, 4vw, 4rem);
+  right: max(clamp(0.5rem, 4vw, 4rem), (100% - var(--ancho)) / 2);
   bottom: 0;
   z-index: 1;
   width: 120px;
@@ -593,7 +615,7 @@ main {
 .portada__nombre {
   margin-left: -0.05em;
   color: var(--papel);
-  font-size: clamp(3.1rem, 8.4vw, 8rem);
+  font-size: var(--nombre);
   font-weight: 400;
   letter-spacing: 0.14em;
   line-height: 0.9;
@@ -677,8 +699,11 @@ main {
 
   .portada__foto {
     position: relative;
+    left: auto;
     width: 100%;
+    height: auto;
     aspect-ratio: 1;
+    transform: none;
   }
 
   .portada__foto img {
@@ -795,6 +820,75 @@ main {
 
 .bio__texto > .enlace {
   margin-top: 1.75rem;
+}
+
+.bio__fotos {
+  margin-top: var(--seccion);
+}
+
+.fotos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+.fotos img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.fotos figcaption {
+  margin-top: 0.75rem;
+  color: var(--niebla);
+  font-family: var(--rotulo);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+/* Las marcas con las que toca: van en la bio porque son de él, no del taller. */
+.equipo {
+  margin-top: var(--seccion);
+}
+
+.equipo .etiqueta {
+  margin-bottom: 1.25rem;
+}
+
+.marcas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--linea);
+}
+
+.marcas li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.75rem 1.25rem 1.75rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.marcas__nombre {
+  color: var(--papel);
+  font-size: clamp(1.5rem, 1vw + 1.1rem, 2rem);
+  font-style: var(--cursiva);
+  line-height: 1.1;
+}
+
+.marcas__detalle {
+  color: var(--niebla);
+  font-family: var(--rotulo);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 999px) {
+  .fotos,
+  .marcas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 759px) {
@@ -1039,6 +1133,17 @@ main {
   color: var(--niebla);
   font-size: 0.95rem;
   line-height: 1.35;
+}
+
+.colaboracion__premio {
+  margin-top: 0.45rem;
+  color: var(--madera-luz);
+  font-family: var(--rotulo);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 
 @media (max-width: 999px) {
@@ -1396,20 +1501,124 @@ html:has(dialog[open]) {
   font-style: var(--cursiva);
 }
 
-.video--grande .video__titulo {
+.video--grande .video__titulo,
+.video--lado .video__titulo {
   margin-top: 1.2rem;
   font-size: clamp(1.9rem, 2vw + 1rem, 2.7rem);
+}
+
+.video__duracion {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  padding: 0.4rem 0.55rem;
+  background: rgb(11 22 32 / 0.78);
+  color: #f4f6f7;
+  font-family: var(--rotulo);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+/* El video a la izquierda y el título abajo a la derecha: entra entero en la pantalla, con su texto. */
+@media (min-width: 760px) {
+  .video--lado {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: 1fr auto auto auto;
+    column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  .video--lado .video__marco {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+
+  .video--lado > :not(.video__marco) {
+    grid-column: 2;
+  }
+
+  .video--lado .video__titulo {
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  .video--lado .video__detalle {
+    grid-row: 3;
+  }
+
+  .video--lado .video__nota {
+    grid-row: 4;
+  }
+}
+
+.videos__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: clamp(4rem, 7vw, 6rem);
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filtro {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.6rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--linea-fuerte);
+  background: transparent;
+  color: var(--plata);
+  font-family: var(--rotulo);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.filtro:hover {
+  border-color: var(--plata);
+  color: var(--papel);
+}
+
+.filtro[aria-pressed='true'] {
+  border-color: var(--papel);
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.filtro__cuenta {
+  color: var(--niebla);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+
+.filtro[aria-pressed='true'] .filtro__cuenta {
+  color: color-mix(in srgb, var(--tinta) 60%, transparent);
 }
 
 .videos__grilla {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 3rem clamp(1.25rem, 2.5vw, 2rem);
-  margin-top: clamp(3.5rem, 6vw, 5rem);
+  margin-top: 2.5rem;
 }
 
-.videos__canal {
-  margin-top: 3.25rem;
+.videos__mas {
+  margin-top: 3.5rem;
 }
 
 @media (max-width: 999px) {
@@ -1498,6 +1707,93 @@ html:has(dialog[open]) {
   line-height: 1.45;
 }
 
+.agenda {
+  border-top: 1px solid var(--linea);
+}
+
+.fecha {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.fecha__dia {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.fecha__numero {
+  color: var(--papel);
+  font-size: 3.2rem;
+  font-variant-numeric: lining-nums;
+  line-height: 0.85;
+}
+
+.fecha__mes {
+  margin-top: 0.55rem;
+  color: var(--niebla);
+  font-family: var(--rotulo);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.fecha__titulo {
+  color: var(--madera-luz);
+  font-family: var(--rotulo);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.fecha__lugar {
+  margin-top: 0.35rem;
+  color: var(--papel);
+  font-size: 1.45rem;
+  font-style: var(--cursiva);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.fecha__datos {
+  margin-top: 0.3rem;
+  color: var(--plata);
+  font-family: var(--rotulo);
+  font-size: 0.85rem;
+}
+
+/* El día de la semana va primero: con mayúscula. */
+.fecha__datos::first-letter {
+  text-transform: uppercase;
+}
+
+.fecha__nota {
+  margin-top: 0.35rem;
+  color: var(--niebla);
+  font-size: 1.02rem;
+  line-height: 1.45;
+}
+
+.escenarios__bloque + .escenarios__bloque,
+.escenarios__clases + .escenarios__bloque {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.escenarios__clases {
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--linea);
+  background: var(--tinta-alta);
+  color: var(--plata);
+  font-size: 1.1rem;
+}
+
 /* El aviso de las próximas fechas va arriba, pegado al título. */
 .escenarios__agenda {
   margin: -1rem 0 2.5rem;
@@ -1540,55 +1836,89 @@ html:has(dialog[open]) {
   .linea__numero {
     font-size: 2rem;
   }
+
+  .fecha {
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .fecha__numero {
+    font-size: 2.6rem;
+  }
 }
 
 /* ---------- Taller: la sección de día ---------- */
 
-.taller {
-  /* La sombra en diagonal del sol sobre la madera, como en la tapa de «Ad Cordis». */
+/* La sombra en diagonal del sol sobre la madera, como en la tapa de «Ad Cordis». */
+.taller,
+.inicio-taller {
   background:
     linear-gradient(116deg, rgb(58 20 3 / 0.82) 0 27%, transparent 27.15%),
     linear-gradient(180deg, #a85019, #993f10);
   color: var(--crema);
 }
 
-.taller ::selection {
+/* En una página tan larga la diagonal se estiraría: la sombra queda del alto de la primera pantalla. */
+.taller {
+  background:
+    linear-gradient(116deg, rgb(58 20 3 / 0.82) 0 27%, transparent 27.15%) top / 100% min(100svh, 60rem) no-repeat,
+    linear-gradient(180deg, #a85019, #993f10);
+}
+
+.taller ::selection,
+.inicio-taller ::selection {
   background: var(--tinta);
   color: var(--crema);
 }
 
-.taller :focus-visible {
+.taller :focus-visible,
+.inicio-taller :focus-visible {
   outline-color: var(--crema);
 }
 
-.taller .titulo__texto {
+.taller .titulo__texto,
+.taller .subtitulo {
   color: var(--crema);
+}
+
+.taller .enlace,
+.inicio-taller .enlace {
+  color: var(--crema);
+  text-decoration-color: rgb(255 244 230 / 0.45);
+}
+
+.taller .enlace:hover,
+.inicio-taller .enlace:hover {
+  color: #fff;
+  text-decoration-color: currentColor;
 }
 
 .taller__grilla {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(2.5rem, 6vw, 6.5rem);
-  align-items: start;
+  align-items: center;
 }
 
-/* La foto está recortada y sin el fondo: la sombra sigue el borde del instrumento sobre la madera. */
-.taller__foto {
-  grid-row: span 2;
-}
-
-.taller__foto img {
+/* Las fotos del atelier, paradas como los instrumentos, con la sombra larga del sol. */
+.taller__foto img,
+.restauracion__foto img,
+.trabajo img,
+.inicio-taller__foto img {
   width: 100%;
-  filter: drop-shadow(0 30px 30px rgb(30 8 0 / 0.55));
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  box-shadow: 0 40px 60px -30px rgb(30 8 0 / 0.75);
 }
 
-.taller__foto figcaption {
-  max-width: 22rem;
-  margin-top: 1rem;
-  color: rgb(255 244 230 / 0.82);
+.taller__nombre {
+  margin: calc(-1 * clamp(1rem, 2.5vw, 2rem)) 0 1.25rem;
+  color: rgb(255 244 230 / 0.86);
   font-family: var(--rotulo);
   font-size: 0.78rem;
-  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .taller__bajada {
@@ -1613,16 +1943,31 @@ html:has(dialog[open]) {
   opacity: 0.6;
 }
 
-.equipo {
+.taller__lugares {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
   max-width: 34rem;
-  margin-top: 3.5rem;
-  padding-top: 1.5rem;
+  margin-bottom: 2.25rem;
+  padding-top: 1.25rem;
   border-top: 1px solid rgb(255 244 230 / 0.28);
 }
 
-.equipo__titulo {
-  margin-bottom: 1rem;
-  color: rgb(255 244 230 / 0.82);
+.taller__lugares dt {
+  font-size: 1.25rem;
+  font-style: var(--cursiva);
+  line-height: 1.2;
+}
+
+.taller__lugares dd {
+  margin-top: 0.2rem;
+  color: rgb(255 244 230 / 0.86);
+  font-family: var(--rotulo);
+  font-size: 0.85rem;
+}
+
+.taller__fecha {
+  color: rgb(255 244 230 / 0.86);
   font-family: var(--rotulo);
   font-size: 0.72rem;
   font-weight: 600;
@@ -1630,69 +1975,123 @@ html:has(dialog[open]) {
   text-transform: uppercase;
 }
 
-.equipo dl div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 0.75rem;
-  align-items: baseline;
-  padding: 0.5rem 0;
+.restauracion {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+  align-items: center;
+  margin-top: var(--seccion);
+}
+
+/* Al revés que arriba: la foto a la derecha, para que la página no sea siempre igual. */
+.restauracion__foto {
+  order: 2;
+}
+
+.restauracion .subtitulo {
+  margin-top: 0.6rem;
+}
+
+.restauracion__pasos {
+  max-width: 36rem;
+  border-top: 1px solid rgb(255 244 230 / 0.28);
+  counter-reset: paso;
+}
+
+.restauracion__pasos li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.7rem 0;
   border-bottom: 1px solid rgb(255 244 230 / 0.18);
+  font-size: 1.12rem;
+  line-height: 1.4;
+  counter-increment: paso;
 }
 
-.equipo dt {
-  font-size: 1.2rem;
-}
-
-.equipo dd {
-  color: rgb(255 244 230 / 0.82);
+.restauracion__pasos li::before {
+  content: counter(paso, decimal-leading-zero);
+  padding-top: 0.3em;
+  color: rgb(255 244 230 / 0.86);
   font-family: var(--rotulo);
-  font-size: 0.85rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
 }
 
-.taller__video {
-  grid-column: 2;
-  max-width: 34rem;
+.taller__galeria-titulo {
+  margin-top: var(--seccion);
 }
 
-.taller .video__titulo {
-  color: var(--crema);
+/* Los instrumentos en fila, como parados contra la pared del taller. */
+.taller__galeria {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3rem clamp(1.25rem, 2.5vw, 2rem);
 }
 
-.taller .video__detalle {
-  color: rgb(255 244 230 / 0.82);
+@media (max-width: 1099px) {
+  .taller__galeria {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-.taller .video__play {
-  background: rgb(58 20 3 / 0.82);
+.trabajo figcaption {
+  margin-top: 1.1rem;
+}
+
+.trabajo__titulo {
+  margin-top: 0.35rem;
+  font-size: 1.3rem;
+  font-style: var(--cursiva);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.trabajo__detalle {
+  margin-top: 0.4rem;
+  color: rgb(255 244 230 / 0.86);
+  font-family: var(--rotulo);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.taller__instagram {
+  margin-top: 3rem;
 }
 
 @media (max-width: 759px) {
   .taller {
     background:
+      linear-gradient(160deg, rgb(58 20 3 / 0.82) 0 15%, transparent 15.15%) top / 100% 100svh no-repeat,
+      linear-gradient(180deg, #a85019, #993f10);
+  }
+
+  .inicio-taller {
+    background:
       linear-gradient(160deg, rgb(58 20 3 / 0.82) 0 15%, transparent 15.15%),
       linear-gradient(180deg, #a85019, #993f10);
   }
 
-  .taller__grilla {
+  .taller__grilla,
+  .restauracion {
     grid-template-columns: 1fr;
   }
 
-  /* En el celular la foto va después del texto y más chica: el título queda arriba de todo. */
-  .taller__foto {
+  /* En el celular las fotos van después del texto y más chicas: el título queda arriba de todo. */
+  .taller__foto,
+  .restauracion__foto {
     order: 2;
-    grid-row: auto;
-    max-width: 15rem;
+    max-width: 18rem;
   }
 
-  .taller__foto img {
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: 50% 35%;
+  .taller__galeria {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 1rem;
   }
 
-  .taller__video {
-    order: 3;
-    grid-column: auto;
+  .trabajo__titulo {
+    font-size: 1.15rem;
   }
 }
 
@@ -1736,6 +2135,10 @@ html:has(dialog[open]) {
 .contacto__clases p {
   color: var(--niebla);
   font-size: 1.05rem;
+}
+
+.contacto__clases .enlace {
+  margin-top: 1rem;
 }
 
 .redes {
@@ -1836,6 +2239,179 @@ html:has(dialog[open]) {
   }
 }
 
+/* ---------- Clases ---------- */
+
+.clases__bajada {
+  max-width: 40rem;
+  margin-top: -1rem;
+  color: var(--plata);
+  font-size: 1.32rem;
+  line-height: 1.45;
+}
+
+.clases__lugares {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.clases__lugar {
+  padding: 1.75rem;
+  border: 1px solid var(--linea);
+  background: var(--tinta-alta);
+}
+
+.clases__lugar-titulo {
+  margin-bottom: 0.6rem;
+  color: var(--papel);
+  font-size: 1.6rem;
+  font-style: var(--cursiva);
+  font-weight: 400;
+}
+
+.clases__lugar p {
+  color: var(--plata);
+  font-size: 1.1rem;
+}
+
+.programa {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+  align-items: start;
+  margin-top: var(--seccion);
+}
+
+.programa__foto img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.programa__foto figcaption {
+  margin-top: 0.75rem;
+  color: var(--niebla);
+  font-family: var(--rotulo);
+  font-size: 0.78rem;
+}
+
+.programa .etiqueta {
+  margin-bottom: 1rem;
+  color: var(--madera-luz);
+}
+
+.programa__datos {
+  max-width: 36rem;
+  margin-bottom: 1.5rem;
+  border-top: 1px solid var(--linea);
+}
+
+.programa__datos li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--linea);
+  color: var(--papel);
+  font-family: var(--rotulo);
+  font-size: 0.9rem;
+}
+
+.programa__bajada {
+  max-width: 36rem;
+  color: var(--plata);
+  font-size: 1.2rem;
+}
+
+.programa__ejes-titulo {
+  margin: 2rem 0 0.75rem;
+  color: var(--niebla);
+  font-family: var(--rotulo);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.programa__ejes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 2rem;
+  max-width: 40rem;
+}
+
+.programa__ejes li {
+  color: var(--papel);
+  font-size: 1.15rem;
+  font-style: var(--cursiva);
+  line-height: 1.3;
+}
+
+.programa__cupos {
+  margin-top: 2rem;
+  color: var(--niebla);
+  font-size: 1.05rem;
+  font-style: var(--cursiva);
+}
+
+.programa__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.clases__antes {
+  margin-top: var(--seccion);
+}
+
+.clases__antes .etiqueta {
+  margin-bottom: 1rem;
+}
+
+.clases__antes ul {
+  max-width: 48rem;
+  border-top: 1px solid var(--linea);
+}
+
+.clases__antes li {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--linea);
+  color: var(--plata);
+}
+
+.clases__cuando {
+  padding-top: 0.32em;
+  color: var(--niebla);
+  font-family: var(--rotulo);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.clases__consulta {
+  margin-top: 3rem;
+}
+
+@media (max-width: 759px) {
+  .clases__lugares,
+  .programa,
+  .programa__ejes {
+    grid-template-columns: 1fr;
+  }
+
+  .programa__foto {
+    max-width: 24rem;
+  }
+
+  .clases__antes li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
 /* ---------- Páginas ---------- */
 
 /* La primera sección de cada página arranca debajo de la cabecera fija. */
@@ -1869,8 +2445,163 @@ main > .seccion:first-child {
   border-bottom: 1px solid var(--linea);
 }
 
-.inicio-disco {
+/* En el inicio los bloques van más juntos que en las páginas: son muchos y cada uno es corto. */
+.inicio-bio,
+.inicio-disco,
+.inicio-video,
+.inicio-fechas,
+.inicio-clases {
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+}
+
+.inicio-disco,
+.inicio-fechas {
   background: var(--tinta-honda);
+}
+
+.inicio-bio__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.inicio-bio__foto img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.inicio-bio__resumen {
+  max-width: 40rem;
+  color: var(--papel);
+  font-size: clamp(1.4rem, 1vw + 1.1rem, 1.9rem);
+  line-height: 1.4;
+}
+
+.inicio-bio__texto .boton {
+  margin-top: 2rem;
+}
+
+.inicio-video__fila {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem clamp(1.25rem, 2.5vw, 2rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* En la compu las tres fechas van una al lado de la otra, como hojas de una agenda. */
+@media (min-width: 1000px) {
+  .agenda--inicio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    border-top: 0;
+  }
+
+  .agenda--inicio .fecha {
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+    gap: 1.1rem;
+    border-top: 1px solid var(--linea);
+  }
+}
+
+.inicio-clases__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.inicio-clases__texto {
+  color: var(--papel);
+  font-size: clamp(1.35rem, 1vw + 1.05rem, 1.75rem);
+  line-height: 1.4;
+}
+
+.inicio-clases__programa {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--linea-fuerte);
+  background: var(--tinta-alta);
+  text-decoration: none;
+  transition: border-color 0.25s;
+}
+
+.inicio-clases__programa:hover {
+  border-color: var(--madera-luz);
+}
+
+.inicio-clases__programa .etiqueta {
+  color: var(--madera-luz);
+}
+
+.inicio-clases__titulo {
+  color: var(--papel);
+  font-size: clamp(1.6rem, 1.5vw + 1.1rem, 2.3rem);
+  font-style: var(--cursiva);
+  line-height: 1.1;
+}
+
+.inicio-clases__datos {
+  color: var(--plata);
+  font-family: var(--rotulo);
+  font-size: 0.85rem;
+}
+
+.inicio-taller {
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.inicio-taller__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+  align-items: center;
+}
+
+.inicio-taller .etiqueta {
+  margin-bottom: 1rem;
+  color: rgb(255 244 230 / 0.86);
+}
+
+.inicio-taller__titulo {
+  color: var(--crema);
+  font-size: clamp(2.4rem, 3vw + 1rem, 4rem);
+  font-style: var(--cursiva);
+  font-weight: 400;
+  line-height: 1.02;
+}
+
+.inicio-taller__resumen {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+
+.inicio-taller__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+/* En el celular el inicio es más corto: cada bloque muestra lo justo y el resto queda en su página. */
+@media (max-width: 759px) {
+  .inicio-bio__fila,
+  .inicio-clases__fila,
+  .inicio-taller__fila {
+    grid-template-columns: 1fr;
+  }
+
+  .inicio-bio__foto,
+  .inicio-video__fila,
+  .inicio-taller__foto,
+  .agenda--inicio .fecha:nth-child(n + 3) {
+    display: none;
+  }
 }
 
 .franja {
@@ -2177,6 +2908,7 @@ html[data-portada='tapa'] .portada__foto img {
     top: calc(50% + 2.25rem);
     right: max(var(--margen), calc((100% - var(--ancho)) / 2));
     bottom: auto;
+    left: auto;
     width: min(40vw, 34rem);
     height: min(40vw, 34rem);
     /* El borde fino separa el sobre del fondo, que es del mismo azul que la foto. */
@@ -2221,6 +2953,7 @@ html[data-portada='tapa'] .portada__foto img {
 html[data-portada='completa'] .portada__foto {
   inset: 0;
   width: 100%;
+  transform: none;
 }
 
 html[data-portada='completa'] .portada__foto img {

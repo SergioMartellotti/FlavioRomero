@@ -7,6 +7,7 @@ import Bio from './paginas/Bio.jsx';
 import Discos from './paginas/Discos.jsx';
 import Videos from './paginas/Videos.jsx';
 import EnVivo from './paginas/EnVivo.jsx';
+import Clases from './paginas/Clases.jsx';
 import Taller from './paginas/Taller.jsx';
 import Contacto from './paginas/Contacto.jsx';
 import NoEncontrada from './paginas/NoEncontrada.jsx';
@@ -20,6 +21,7 @@ const PAGINAS = {
   discos: Discos,
   videos: Videos,
   'en-vivo': EnVivo,
+  clases: Clases,
   taller: Taller,
   contacto: Contacto,
 };

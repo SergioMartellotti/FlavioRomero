@@ -26,6 +26,7 @@ function Colaboraciones() {
                 </a>
               </h3>
               <p className="colaboracion__con">{disco.con}</p>
+              {disco.premio && <p className="colaboracion__premio">{disco.premio}</p>}
             </div>
           </li>
         ))}

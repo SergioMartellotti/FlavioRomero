@@ -1,6 +1,6 @@
 import Titulo from '../componentes/Titulo.jsx';
 import Texto from '../componentes/Texto.jsx';
-import { bio } from '../datos/perfil.js';
+import { bio, equipo } from '../datos/perfil.js';
 import { img } from '../recursos.js';
 
 export default function Bio() {
@@ -37,6 +37,36 @@ export default function Bio() {
           </a>
         </div>
       </div>
+
+      {/* Las fotos van en duotono, como el retrato: salen de videos y afiches distintos y así parecen una serie. */}
+      <div className="contenedor bio__fotos">
+        <ul className="fotos">
+          {bio.fotos.map((foto) => (
+            <li key={foto.archivo}>
+              <figure>
+                <div className="duotono">
+                  <img src={img(foto.archivo)} width="720" height="720" loading="lazy" alt={foto.alt} />
+                </div>
+                <figcaption>{foto.pie}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <section className="contenedor equipo" aria-labelledby="equipo-titulo">
+        <h2 id="equipo-titulo" className="etiqueta">
+          {equipo.titulo}
+        </h2>
+        <ul className="marcas">
+          {equipo.marcas.map(({ marca, detalle }) => (
+            <li key={marca}>
+              <span className="marcas__nombre">{marca}</span>
+              <span className="marcas__detalle">{detalle}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   );
 }

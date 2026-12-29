@@ -1,5 +1,6 @@
 import Titulo from '../componentes/Titulo.jsx';
 import { contacto, redes } from '../datos/perfil.js';
+import { enlace } from '../ruta.js';
 
 const instagram = redes.find((red) => red.nombre === 'Instagram');
 
@@ -27,6 +28,9 @@ export default function Contacto() {
             {contacto.clases.titulo}
           </h2>
           <p>{contacto.clases.texto}</p>
+          <a className="enlace" href={enlace('clases')}>
+            Ver las clases<span aria-hidden="true"> →</span>
+          </a>
         </aside>
 
         <ul className="redes">
