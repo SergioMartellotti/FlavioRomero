@@ -174,18 +174,17 @@ main {
 /* ---------- Piezas comunes ---------- */
 
 /* La estela: el trazo movido que en las tapas va adelante del título en cursiva.
-   Son cuatro líneas, como las cuerdas del bajo: de la más gruesa (Mi, arriba) a la más fina (Sol). */
+   Son cuatro líneas iguales, como las cuerdas del bajo. La distancia y el grosor se redondean a píxeles
+   enteros: si no, en cada tamaño una línea caía entre dos píxeles y parecía más lejos o más finita que otra. */
 .estela {
+  --paso: max(3px, round(0.1em, 1px));
+  --grosor: max(1px, round(0.02em, 1px));
   display: inline-block;
   inline-size: 1.35em;
-  block-size: 0.34em;
+  block-size: calc(3 * var(--paso) + var(--grosor));
   margin-inline-end: 0.3em;
   vertical-align: 0.18em;
-  background:
-    linear-gradient(currentColor, currentColor) 0 0 / 100% max(1px, 0.034em) no-repeat,
-    linear-gradient(currentColor, currentColor) 0 33.333% / 100% max(1px, 0.027em) no-repeat,
-    linear-gradient(currentColor, currentColor) 0 66.667% / 100% max(1px, 0.021em) no-repeat,
-    linear-gradient(currentColor, currentColor) 0 100% / 100% max(1px, 0.016em) no-repeat;
+  background: repeating-linear-gradient(currentColor 0 var(--grosor), transparent 0 var(--paso));
   -webkit-mask-image: linear-gradient(to right, transparent, #000 92%);
   mask-image: linear-gradient(to right, transparent, #000 92%);
   opacity: 0.5;

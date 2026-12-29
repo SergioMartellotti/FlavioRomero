@@ -28,8 +28,10 @@ De sus tapas, que cuentan dos climas:
 
 Motivos propios del sitio:
 
-- **La estela**: cuatro líneas que se desvanecen hacia la izquierda, como el movimiento de las fotos y como las
-  cuerdas del bajo: de la más gruesa (Mi, arriba) a la más fina (Sol). Acompaña a cada título.
+- **La estela**: cuatro líneas iguales que se desvanecen hacia la izquierda, como el movimiento de las fotos y
+  como las cuerdas del bajo. Acompaña a cada título. La distancia y el grosor se redondean a píxeles enteros
+  (`round()` en `.estela`): con grosores distintos y medidas sueltas, según el tamaño una línea parecía más lejos
+  que otra, y Sergio las pidió todas iguales.
 - **La efe**: el oído en forma de efe del contrabajo, con las muescas del medio agrandadas hasta formar un
   travesaño, para que se lea como la «f» de Flavio. Es el favicon y la marca de la cabecera y del pie.
 - **Las cuatro cuerdas** (Mi, La, Re, Sol) en la portada. Se mecen todo el tiempo, apenas, cada una a su ritmo,
