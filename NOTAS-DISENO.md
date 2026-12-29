@@ -43,9 +43,11 @@ izquierda y el nombre va encima, como pidió Sergio. La foto se ubica según el 
 tamaño de la letra, medido en Garamond), así la cara queda siempre a la derecha del nombre. Si cambia la letra o
 el tamaño del nombre, revisar ese número.
 
-Después Sergio pidió reforzar «un poco» el fundido de la izquierda para que las letras se lean mejor, «nada de
-exagerar»: ahora la foto se funde hasta el 30 % de su ancho, antes de la cara (que empieza en el 34 %). Si hace
-falta más, se ajusta `--fundido-izq` en `styles.css`.
+El fundido de la izquierda oscurece la estela detrás del nombre (la parte más clara de la foto, después de la
+cara): la foto llega entera recién en el 34 % de su ancho, donde empieza la cara, que no se toca. Sergio lo pidió
+en dos pasos: primero «un poco, nada de exagerar», y como casi no se notaba («siento que no hiciste nada»), más
+fuerte en la zona de «AVIO» y «MERO». Así quedó aprobado («dejalo así»). Se ajusta en `--fundido-izq`
+(`styles.css`).
 
 - Texto y foto quedan dentro del ancho del contenido. La foto se funde a los dos lados y abajo, así en monitores
   de más de 2000 px no se corta contra el fondo.
@@ -181,7 +183,6 @@ Su web anterior, flavioromero.com.ar, ya no existe.
 ## Qué falta del cliente (PROVISORIO en `src/datos/`)
 
 - **Elegir el diseño** en la botonera (letras, colores y portada) y después apagarla.
-- **La portada**: el fundido de la izquierda se reforzó un poco (28/12/2026); Sergio dirá si hace falta más.
 - **Fechas**: las más recientes que falten (Sergio ofreció pasar las últimas 5 o 10), y confirmar el día de
   Bluzz Bar (miércoles 16 de diciembre, deducido de un posteo). Faltan los instrumentos de Dante Picca, Joaquín
   Lombardo y Juan Cava en la fecha del Thelonious.
